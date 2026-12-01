@@ -7,6 +7,7 @@ import { Check, GitPullRequest, ShieldCheck, Sparkles } from "lucide-react";
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { GitHubSignInForm } from "@/features/auth/components/github-sign-in-form";
+import { getSafeCallbackPath } from "@/features/auth/utils";
 
 type SignInPageProps = {
   searchParams: Promise<{ callbackUrl?: string | string[] }>;
@@ -14,12 +15,9 @@ type SignInPageProps = {
 
 export default function SignInPage({ searchParams }: SignInPageProps) {
   const { callbackUrl: requestedCallbackUrl } = use(searchParams);
-  const callbackUrl =
-    typeof requestedCallbackUrl === "string" &&
-    requestedCallbackUrl.startsWith("/") &&
-    !requestedCallbackUrl.startsWith("//")
-      ? requestedCallbackUrl
-      : "/";
+  const callbackUrl = getSafeCallbackPath(
+    typeof requestedCallbackUrl === "string" ? requestedCallbackUrl : null,
+  );
   return (
     <main className="dark min-h-screen bg-black font-sans text-[#f1f5f5]">
       <div className="grid min-h-screen lg:grid-cols-[1.08fr_0.92fr]">
