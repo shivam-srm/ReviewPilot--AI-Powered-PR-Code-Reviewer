@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import Image from "next/image";
 
 import {
   Sidebar,
@@ -24,14 +24,33 @@ export function DashboardSidebar({
   plan,
 }: DashboardSidebarProps) {
   return (
-    <Sidebar collapsible="icon" className="border-r border-sidebar-border/70">
+    <Sidebar
+      collapsible="icon"
+      className="border-r border-[#27272a] [--sidebar:#09090b] [--sidebar-foreground:#e4e4e7] [--sidebar-accent:#18181b] [--sidebar-accent-foreground:#fafafa] [--sidebar-border:#27272a] [&_[data-slot=sidebar-inner]]:text-[#e4e4e7]"
+    >
       <SidebarHeader className="h-16 flex-row items-center justify-between px-4">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-            <Sparkles aria-hidden="true" className="size-4" />
+        <Link
+          href="/dashboard"
+          aria-label="ReviewPilot dashboard"
+          className="flex min-w-0 items-center"
+        >
+          <span className="flex h-9 min-w-0 items-center group-data-[collapsible=icon]:hidden">
+            <Image
+              src="/reviewpilot-logo-dark.svg"
+              alt=""
+              width={340}
+              height={88}
+              className="h-9 w-auto max-w-none"
+            />
           </span>
-          <span className="text-base font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
-            ReviewPilot
+          <span className="relative hidden size-9 shrink-0 overflow-hidden group-data-[collapsible=icon]:block">
+            <Image
+              src="/reviewpilot-logo-dark.svg"
+              alt=""
+              width={340}
+              height={88}
+              className="h-9 w-auto max-w-none"
+            />
           </span>
         </Link>
         <SidebarTrigger className="size-8 shrink-0 group-data-[collapsible=icon]:hidden" />
